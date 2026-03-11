@@ -58,6 +58,10 @@ pz3/
 │   ├── cmd/main.go          # точка входа, порт 8082
 │   └── internal/handler/
 │       └── handler.go       # эндпоинты GET/POST /v1/tasks
+├── images/
+│   ├── 1.png                # успешный запрос
+│   ├── 2.png                # запрос без токена (401)
+│   └── 3.png                # создание задачи (межсервисный вызов)
 ├── go.mod
 └── go.sum
 ```
@@ -97,6 +101,22 @@ curl.exe -i http://localhost:8082/v1/tasks -H "X-Request-ID: pz3-002"
 [System.IO.File]::WriteAllText("body.json", '{"title":"Logs","description":"Implement logrus","due_date":"2026-01-12"}')
 cmd /c "curl.exe -i -X POST http://localhost:8082/v1/tasks -H ""Content-Type: application/json"" -H ""Authorization: Bearer demo-token"" -H ""X-Request-ID: pz3-003"" --data-binary @body.json"
 ```
+
+---
+
+## Скриншоты
+
+**1. Успешный запрос GET /v1/tasks (200 OK)**
+
+![Успешный запрос](images/1.png)
+
+**2. Запрос без токена (401 Unauthorized)**
+
+![Ошибка авторизации](images/2.png)
+
+**3. Создание задачи POST /v1/tasks — request-id pz3-003 в обоих сервисах**
+
+![Межсервисный вызов](images/3.png)
 
 ---
 
